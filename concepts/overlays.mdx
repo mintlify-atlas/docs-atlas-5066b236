@@ -1,0 +1,135 @@
+---
+title: "Overlays"
+description: "HUD elements rendered on screen during gameplay, covering everything from the minimap to custom info boxes."
+keywords: ["overlays", "HUD", "minimap", "info box", "bars", "position", "anchor"]
+---
+
+An **Overlay** is a HUD element that Wynntils renders directly on screen while you are playing Wynncraft. Overlays are independent of Minecraft's vanilla HUD and are positioned, sized, and styled through the overlay editor.
+
+Every overlay belongs to a parent [Feature](/concepts/features). The overlay is only rendered when its parent feature is enabled and the overlay itself has not been individually disabled.
+
+## Opening the overlay editor
+
+<Steps>
+  <Step title="Open the Wynntils menu">
+    Press the Wynntils keybind (default: `I`) or run `/wynntils` to open the mod menu.
+  </Step>
+  <Step title="Navigate to Overlays">
+    Select the **Overlays** tab to see a list of all available overlays grouped by their parent feature.
+  </Step>
+  <Step title="Click Edit Overlays">
+    Press the **Edit Overlays** button to enter the in-game editor. The game world is visible in the background and every enabled overlay is shown with its current position and size.
+  </Step>
+</Steps>
+
+## Positioning and sizing
+
+Inside the overlay editor you can interact with any overlay directly:
+
+- **Drag** an overlay to move it to a new position on screen.
+- **Drag a corner handle** to resize the overlay.
+- The overlay's position is saved automatically when you exit the editor.
+
+## Anchor sections
+
+Each overlay is anchored to one of nine **anchor sections** that divide the screen into a 3×3 grid:
+
+| | Left | Middle | Right |
+|---|---|---|---|
+| **Top** | `TOP_LEFT` | `TOP_MIDDLE` | `TOP_RIGHT` |
+| **Middle** | `MIDDLE_LEFT` | `MIDDLE` | `MIDDLE_RIGHT` |
+| **Bottom** | `BOTTOM_LEFT` | `BOTTOM_MIDDLE` | `BOTTOM_RIGHT` |
+
+When the game window is resized, each overlay moves proportionally within its anchor section so that it stays in the same relative position. You can change the anchor of an overlay by dragging it into a different section of the screen.
+
+Within its section an overlay can be aligned to the **left**, **center**, or **right** horizontally, and **top**, **middle**, or **bottom** vertically. These alignments are recalculated automatically when you drag an overlay.
+
+## Enabled template
+
+Every overlay has an **Enabled Template** configuration option. When this field is set to a [function](/concepts/functions) expression, the overlay is shown or hidden based on the boolean result of that expression. Leave the field blank to use the overlay's default visibility rules.
+
+If the expression evaluates to an error, the overlay remains visible and displays the error text so you can diagnose and fix it.
+
+<Warning>
+  An overlay only renders while you are in a Wynncraft world. Overlays are automatically hidden when you are in a menu vehicle mode (`DISPLAY`) or when the game HUD is otherwise inactive, unless the overlay explicitly opts out of this behaviour.
+</Warning>
+
+## Overlay types
+
+Wynntils implements several base types of overlay:
+
+| Type | Description |
+|------|-------------|
+| **Text overlay** | Renders one or more lines of text, optionally driven by a template expression. Used by info boxes. |
+| **Bar overlay** | Renders a textured progress bar representing a capped numeric value (e.g. health, mana, XP). Supports animation, flip, and height scaling. |
+| **Container overlay** | A parent overlay that owns multiple child overlays arranged as a group. |
+| **Dynamic overlay** | An overlay that can have multiple independent instances, each with its own position and configuration (e.g. multiple info boxes). |
+
+## Available overlays
+
+<CardGroup cols={2}>
+  <Card title="Minimap" icon="map">
+    A configurable minimap rendered in a corner of the screen. Supports zoom, rotation, compass mode, and waypoint display. Provided by `MinimapFeature`.
+  </Card>
+  <Card title="Territory" icon="flag">
+    Displays territory ownership information on the minimap layer. Provided by `MinimapFeature`.
+  </Card>
+  <Card title="Coordinates" icon="crosshair">
+    Shows your current X, Y, Z coordinates. Provided by `MinimapFeature`.
+  </Card>
+  <Card title="Info box" icon="square-info">
+    A freeform text box whose content is a template expression composed from [functions](/concepts/functions). Multiple independent info box instances can be created. Provided by `InfoBoxFeature`.
+  </Card>
+  <Card title="Game bars" icon="battery-full">
+    Textured bars for the standard Wynncraft action bar values (health, mana, XP, etc.). Provided by `GameBarsOverlayFeature`.
+  </Card>
+  <Card title="Custom bars" icon="sliders">
+    Configurable textured bars whose value is determined by a template expression. Provided by `CustomBarsOverlayFeature`.
+  </Card>
+  <Card title="Status effects" icon="flask">
+    Lists active buffs and debuffs with their remaining duration. Provided by `StatusEffectsOverlayFeature`.
+  </Card>
+  <Card title="Combat experience" icon="sword">
+    Shows XP gained in combat and the current combat XP rate. Provided by `CombatExperienceOverlayFeature`.
+  </Card>
+  <Card title="Spell inputs" icon="wand-magic-sparkles">
+    Displays the current spell-click sequence as you cast. Provided by `SpellInputsOverlayFeature`.
+  </Card>
+  <Card title="Scoreboard" icon="list-ol">
+    Renders the Wynncraft sidebar scoreboard as a Wynntils-styled overlay. Provided by `ScoreboardOverlayFeature`.
+  </Card>
+  <Card title="Content tracker" icon="compass">
+    Tracks your progress through the current activity (quest, dungeon, etc.). Provided by `ContentTrackerOverlayFeature`.
+  </Card>
+  <Card title="Objectives" icon="bullseye">
+    Shows your personal and guild objectives with progress bars. Provided by `ObjectivesOverlayFeature`.
+  </Card>
+  <Card title="Party members" icon="users">
+    Displays party member health and location. Provided by `PartyMembersOverlayFeature`.
+  </Card>
+  <Card title="Raid progress" icon="shield">
+    Shows the current raid challenge progress. Provided by `RaidProgressFeature`.
+  </Card>
+  <Card title="Bomb bell" icon="bell">
+    Displays active bomb alerts in a HUD panel. Provided by `BombBellOverlayFeature`.
+  </Card>
+  <Card title="Token bars" icon="coins">
+    Progress bars for Wynncraft token-based events. Provided by `TokenBarsOverlayFeature`.
+  </Card>
+  <Card title="Shaman totem timer" icon="timer">
+    Shows the remaining duration of placed shaman totems. Provided by `ShamanTotemTimerOverlayFeature`.
+  </Card>
+  <Card title="Arrow shield tracker" icon="bullseye-arrow">
+    Tracks the number of active arrow shields on your character. Provided by `ArrowShieldTrackerOverlayFeature`.
+  </Card>
+  <Card title="Held item cooldown" icon="clock">
+    Displays the cooldown remaining on the held item's ability. Provided by `HeldItemCooldownOverlayFeature`.
+  </Card>
+  <Card title="Server uptime" icon="server">
+    Shows how long the current world server has been running. Provided by `ServerUptimeInfoOverlayFeature`.
+  </Card>
+</CardGroup>
+
+<Note>
+  The full list of overlays is longer than shown above. Open the overlay editor in-game to see every overlay and its current configuration.
+</Note>

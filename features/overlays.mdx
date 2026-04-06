@@ -1,0 +1,193 @@
+---
+title: "HUD Overlays"
+description: "Wynntils provides over 30 configurable HUD overlays covering health, mana, combat stats, raid progress, status effects, lootrun tracking, objectives, and more."
+---
+
+Overlays are on-screen HUD elements drawn directly over the game world. Each overlay is an independent component that can be repositioned, resized, and configured without affecting other overlays. Wynntils includes overlays across several categories, all manageable through the built-in overlay editor.
+
+## Opening the overlay editor
+
+<Steps>
+  <Step title="Open the Wynntils menu">
+    Run `/wynntils menu` in chat, or click the **Wynntils** button on the pause screen.
+  </Step>
+  <Step title="Open the overlay editor">
+    Select the overlay editor option from within the Wynntils menu. All currently enabled overlays are shown on-screen in their active positions.
+  </Step>
+  <Step title="Select an overlay">
+    Click any overlay to select it. A bounding box appears around the selected element.
+  </Step>
+  <Step title="Move and resize">
+    Drag the overlay to a new position. Use the resize handle at the corner of the selection box to adjust its size. Changes are saved automatically.
+  </Step>
+</Steps>
+
+<Tip>
+  The overlay editor renders all enabled overlays with live preview data where possible. Use it to fine-tune positions and sizes before returning to gameplay.
+</Tip>
+
+## Positioning and anchoring
+
+Every overlay has an anchor section that determines how it responds to changes in screen resolution. Anchor sections correspond to screen regions — for example, `TOP_LEFT`, `BOTTOM_MIDDLE`, or `MIDDLE_RIGHT`. The overlay's position is stored as an offset from its anchor, so it stays proportionally placed when the window is resized.
+
+Horizontal and vertical alignment within the overlay's bounding box control how text and graphics are aligned internally (left, center, right; top, middle, bottom).
+
+## Overlay categories
+
+<AccordionGroup>
+  <Accordion title="Minimap">
+    Overlays registered by the **MinimapFeature**. See [Minimap](/features/minimap) for full details.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **MinimapOverlay** | Live map view centered on your position with POIs, waypoints, and remote players. |
+    | **CoordinateOverlay** | Styled coordinate bar showing your X, Z position and cardinal direction. |
+    | **TerritoryOverlay** | Text overlay displaying the current Wynncraft territory (and optional owner) below the minimap. |
+  </Accordion>
+
+  <Accordion title="Game bars">
+    Textured progress bars for core character stats, sourced from the Wynncraft boss bar data. Each bar overlay can be enabled independently and positioned anywhere on screen.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **HealthBarOverlay** | Health bar with selectable texture style. |
+    | **ManaBarOverlay** | Mana bar with selectable texture style. |
+    | **ManaBankBarOverlay** | Mana bank bar for classes with a mana reserve. |
+    | **BloodPoolBarOverlay** | Blood pool resource bar. |
+    | **FocusBarOverlay** | Focus resource bar. |
+    | **AwakenedProgressBarOverlay** | Awakened progress bar. |
+    | **CommanderBarOverlay** | Commander resource bar. |
+    | **CorruptedBarOverlay** | Corrupted resource bar. |
+    | **DistortionBarOverlay** | Distortion resource bar. |
+    | **HolyPowerBarOverlay** | Holy power resource bar. |
+    | **MirrorImageBarOverlay** | Mirror image resource bar. |
+    | **MomentumBarOverlay** | Momentum resource bar. |
+    | **NightcloakKnivesBarOverlay** | Nightcloak knives resource bar. |
+    | **OphanimBarOverlay** | Ophanim resource bar. |
+    | **FocusedMobHealthBarOverlay** | Health bar for the currently focused enemy. |
+  </Accordion>
+
+  <Accordion title="Custom bars">
+    Flexible bars backed by Wynntils function templates, letting you display any in-game value as a textured progress bar.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **HealthTexturedCustomBarOverlay** | Custom bar using the health texture, driven by a user-defined template. |
+    | **ManaTexturedCustomBarOverlay** | Custom bar using the mana texture, driven by a user-defined template. |
+    | **ExperienceTexturedCustomBarOverlay** | Custom bar using the XP texture, driven by a user-defined template. |
+    | **BubbleTexturedCustomBarOverlay** | Custom bar using the bubble texture, driven by a user-defined template. |
+    | **UniversalTexturedCustomBarOverlay** | Custom bar with configurable texture and color template for full flexibility. |
+  </Accordion>
+
+  <Accordion title="Info boxes">
+    Free-form text overlays driven by Wynntils function templates. Use info boxes to display any game data as text anywhere on screen.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **InfoBoxOverlay** | Renders a line or multiple lines of text from a configurable content template. Supports a separate color template to dynamically tint the text. Multiple info box instances can be created. |
+
+    The default preview template shows `X`, `Y`, `Z` coordinates with color coding. You can replace it with any supported function expression.
+  </Accordion>
+
+  <Accordion title="Combat">
+    Overlays for tracking combat events, class abilities, and damage.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **CombatExperienceOverlay** | Displays XP gained from combat. |
+    | **SpellCastMessageOverlay** | Shows spell cast confirmation messages on screen. |
+    | **SpellInputsOverlay** | Displays the current spell input sequence as you press keys. |
+    | **HeldItemCooldownOverlay** | Shows the cooldown remaining on your currently held item. |
+    | **HeldItemNameOverlay** | Displays the name of the item currently held. |
+    | **ArrowShieldTrackerOverlay** | Tracks the number of active arrow shield charges. |
+    | **MantleShieldTrackerOverlay** | Tracks mantle shield charges. |
+    | **GuardianAngelsTrackerOverlay** | Tracks guardian angel charges. |
+    | **PowderSpecialBarOverlay** | Displays the powder special charge or progress. |
+    | **ShamanMaskOverlay** | Shows the active shaman mask state. |
+    | **AnnihilationSunOverlay** | Tracks the Annihilation Sun ability. |
+    | **StatusEffectsOverlay** | Lists active status effects (buffs and debuffs) with durations, with configurable stacking, sorting, and filtering. |
+  </Accordion>
+
+  <Accordion title="Lootrun">
+    Overlays for tracking active lootrun sessions.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **LootrunTaskNameOverlay** | Shows the current lootrun task name. |
+    | **LootrunBeaconCountOverlay** | Displays the number of remaining beacons. |
+    | **LootrunMissionsOverlay** | Lists active lootrun missions. |
+    | **LootrunTrialsOverlay** | Tracks lootrun trial status. |
+  </Accordion>
+
+  <Accordion title="Objectives">
+    Overlays for tracking daily and guild objectives.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **DailyObjectiveOverlay** | Displays your current daily objective and progress. |
+    | **GuildObjectiveOverlay** | Displays your guild's current objective and progress. |
+  </Accordion>
+
+  <Accordion title="Raid & content tracking">
+    Overlays for tracking raid and activity progress.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **RaidProgressOverlay** | Shows current raid challenge, timer, damage dealt, and intermission state. Configurable to show or hide milliseconds, damage, and intermission totals. |
+    | **ContentTrackerOverlay** | Tracks the currently active quest or content activity, with configurable display style (`MODERN` or classic). |
+  </Accordion>
+
+  <Accordion title="Totems & timers">
+    Overlays for class totem and territory timer tracking.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **ShamanTotemTimerOverlay** | Shows remaining time on placed shaman totems. |
+    | **MobTotemTimerOverlay** | Shows remaining time on mob totems. |
+    | **GatheringTotemTimerOverlay** | Shows remaining time on gathering totems. |
+    | **TowerAuraTimerOverlay** | Shows time on guild tower aura. |
+    | **TowerVolleyTimerOverlay** | Shows time on guild tower volley. |
+    | **TerritoryAttackTimerOverlay** | Displays countdown for territory attack events. |
+    | **StopwatchOverlay** | General-purpose in-game stopwatch. |
+  </Accordion>
+
+  <Accordion title="Guild & territory towers">
+    Overlays for guild tower management.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **TowerStatsOverlay** | Displays current guild tower statistics. |
+    | **TokenBarsOverlay** | Shows token bar values for tower management. |
+  </Accordion>
+
+  <Accordion title="Social & notifications">
+    Overlays for multiplayer and server information.
+
+    | Overlay | Description |
+    | --- | --- |
+    | **PartyMembersOverlay** | Displays party member names, health, and status in a configurable list. |
+    | **CustomPlayerListOverlay** | Customizable player list overlay replacing or supplementing the tab list. |
+    | **GameNotificationOverlay** | Shows in-game Wynncraft notifications as on-screen messages. |
+    | **BombBellOverlay** | Displays active bomb bell information. |
+    | **ServerUptimeInfoOverlay** | Shows how long the current server has been online. |
+    | **StreamerModeOverlay** | Indicator for when streamer mode is active. |
+  </Accordion>
+
+  <Accordion title="Scoreboard">
+    See [Scoreboard](/features/scoreboard) for details on the scoreboard replacement overlay.
+  </Accordion>
+</AccordionGroup>
+
+## Enabling and disabling individual overlays
+
+Each overlay belongs to a parent feature. To use an overlay:
+
+1. Enable the parent feature in the Wynntils menu (if not already enabled).
+2. Open the overlay editor and locate the overlay.
+3. Toggle the overlay on or off within its settings panel.
+
+Disabling an overlay hides it from the screen without disabling the parent feature or other overlays registered by the same feature.
+
+<Note>
+  Some game bar overlays (such as **HealthBarOverlay** and **ManaBarOverlay**) are disabled by default and must be explicitly enabled. They supplement, rather than replace, Wynncraft's built-in health and mana display.
+</Note>

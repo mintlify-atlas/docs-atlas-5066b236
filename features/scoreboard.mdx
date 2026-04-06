@@ -1,0 +1,76 @@
+---
+title: "Scoreboard"
+description: "The ScoreboardOverlay replaces the vanilla Wynncraft scoreboard with a repositionable, configurable HUD element with custom fonts, colors, and background styling."
+---
+
+The **ScoreboardOverlay** intercepts the Wynncraft scoreboard render event and draws a fully styled replacement directly as a Wynntils overlay. This gives you control over its position, scale, background colors, and text rendering — none of which are configurable with the vanilla Minecraft scoreboard.
+
+## What is displayed
+
+Wynncraft uses the scoreboard to communicate a wide range of information depending on your current activity. The exact content is determined by Wynncraft's server-side scoreboard segments and may include:
+
+- Active quest name and progress
+- Daily and guild objectives
+- Current raid challenge and status
+- Event information
+- Lootrun task details
+- Other activity-specific segments
+
+Wynntils parses these segments through its scoreboard handler. Each segment has a header line and a block of content lines. Invisible segments are automatically excluded from the rendered output.
+
+The overlay renders a **title bar** showing `play.wynncraft.com` in bold gold (matching the vanilla Wynncraft scoreboard title), followed by the content of all visible segments separated by spacer lines.
+
+## How it differs from the vanilla scoreboard
+
+| Aspect | Vanilla scoreboard | ScoreboardOverlay |
+| --- | --- | --- |
+| Position | Fixed — top right of screen | Freely repositionable via overlay editor |
+| Size | Fixed | Adjustable width and height |
+| Background color | Fixed dark grey | Configurable per header and content region |
+| Font scale | Fixed | Configurable `fontScale` setting |
+| Text shadow | Fixed | Configurable: `NONE`, `NORMAL`, `OUTLINE` |
+| Segment filtering | None | Invisible segments are hidden automatically |
+| Co-existence | Always shown | Can show alongside or replace the original |
+
+By default, the overlay cancels the vanilla scoreboard render event entirely, so only the Wynntils-styled version is shown.
+
+## Configuration options
+
+Open the **ScoreboardOverlay** settings from the overlay editor or the parent feature's panel:
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `textShadow` | `NONE` | Shadow style for all scoreboard text. Options: `NONE`, `NORMAL`, `OUTLINE`. |
+| `fontScale` | `1.0` | Scale multiplier applied to all text. Values above `1.0` enlarge the text; values below shrink it. |
+| `renderHeader` | `true` | When `true`, renders the `play.wynncraft.com` title bar above the content. When `false`, the title bar is hidden. |
+| `headerBackgroundColor` | `#00000066` | Background color (with alpha) drawn behind the title bar. |
+| `contentBackgroundColor` | `#00000033` | Background color (with alpha) drawn behind the content area. |
+| `shouldDisplayOriginal` | `false` | When `true`, the vanilla Minecraft scoreboard is also rendered alongside the Wynntils overlay. |
+
+## Default position
+
+The overlay is anchored to the **middle-right** section of the screen with a small inward offset, which matches the conventional position of the Wynncraft scoreboard. You can drag it to any position in the overlay editor.
+
+## Enabling and disabling
+
+The ScoreboardOverlay is part of a feature that must be enabled in the Wynntils menu. Once enabled, the overlay replaces the vanilla scoreboard immediately. To temporarily restore the original scoreboard without disabling the feature, set `shouldDisplayOriginal` to `true`.
+
+<Steps>
+  <Step title="Open the Wynntils menu">
+    Run `/wynntils menu` or click the **Wynntils** button on the pause screen.
+  </Step>
+  <Step title="Find the scoreboard feature">
+    Browse to the feature that registers the ScoreboardOverlay and ensure it is enabled.
+  </Step>
+  <Step title="Adjust settings">
+    Open the overlay editor, select **ScoreboardOverlay**, and configure the options to your preference.
+  </Step>
+</Steps>
+
+<Note>
+  The scoreboard content is entirely server-driven. Wynntils does not generate or modify the text shown — it only controls how the lines are rendered and displayed. If a segment is not visible, Wynncraft has marked it as hidden for your current game state.
+</Note>
+
+<Tip>
+  Lower `contentBackgroundColor` alpha (the last two hex digits) to make the background more transparent. A value of `#00000000` removes the background entirely for a borderless look.
+</Tip>

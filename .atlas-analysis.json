@@ -1,0 +1,124 @@
+{
+  "projectType": "saas",
+  "projectName": "Wynntils",
+  "projectDescription": "A feature-rich Minecraft mod for the Wynncraft MMORPG server that enhances gameplay with customizable HUD overlays, maps, combat tools, chat improvements, and more — available for Fabric and NeoForge.",
+  "theme": "almond",
+  "primaryColor": "#a22a34",
+  "lightColor": "#b8b28c",
+  "darkColor": "#161411",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Getting Started",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/features",
+              "concepts/overlays",
+              "concepts/functions"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Features",
+        "groups": [
+          {
+            "group": "HUD & Overlays",
+            "pages": [
+              "features/minimap",
+              "features/overlays",
+              "features/scoreboard"
+            ]
+          },
+          {
+            "group": "Combat",
+            "pages": [
+              "features/combat",
+              "features/spells",
+              "features/lootrun"
+            ]
+          },
+          {
+            "group": "Chat & Communication",
+            "pages": [
+              "features/chat",
+              "features/chat-tabs",
+              "features/discord"
+            ]
+          },
+          {
+            "group": "Inventory & Items",
+            "pages": [
+              "features/inventory",
+              "features/tooltips",
+              "features/trade-market"
+            ]
+          },
+          {
+            "group": "World & Navigation",
+            "pages": [
+              "features/map",
+              "features/territories",
+              "features/waypoints"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Contributing",
+        "groups": [
+          {
+            "group": "Development Setup",
+            "pages": [
+              "contributing/setup",
+              "contributing/building",
+              "contributing/code-style"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "contributing/architecture",
+              "contributing/models",
+              "contributing/adding-features"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Customizable HUD overlays (minimap, combat stats, status effects, raid progress)",
+    "Full-featured interactive world map with waypoints and guild territories",
+    "Advanced chat system with tabs, mentions, timestamps, and filters",
+    "Combat enhancements: spell casting, quick cast, range visualizer, auto-attack",
+    "Item tooltips with stat info, comparison, and trade market integration",
+    "Lootrun tracking and custom beacon support",
+    "Discord Rich Presence integration",
+    "Per-character configuration and storage persistence",
+    "Translation and transcription features for global players",
+    "Supports both Fabric and NeoForge mod loaders"
+  ],
+  "publicApiSurface": [
+    "WynntilsMod.init() — mod initialization entry point",
+    "WynntilsMod.postEvent() — post events to the internal event bus",
+    "Managers.Feature — feature registration and lifecycle management",
+    "Managers.Config — configuration persistence and loading",
+    "Managers.Storage — per-character and global storage",
+    "Models.* — game state models (Character, Combat, Guild, Gear, Lootrun, etc.)",
+    "Services.* — background services (Map, Translation, Statistics, Leaderboard, etc.)",
+    "Functions.* — scriptable in-game value functions (CharacterFunctions, CombatFunctions, etc.)",
+    "/wynntils command — top-level in-game command",
+    "/feature, /config, /lootrun, /compass, /territory — in-game utility commands"
+  ]
+}

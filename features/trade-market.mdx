@@ -1,0 +1,51 @@
+---
+title: "Trade Market"
+description: "Wynntils trade market features for price lookup, bulk selling, and an enhanced results screen on Wynncraft."
+---
+
+The Trade Market is Wynncraft's player-driven auction system. Wynntils adds several features to make buying and selling faster and more informed.
+
+## Features
+
+| Feature | Description |
+|---|---|
+| **TradeMarketBulkSellFeature** | Adds a bulk-sell interface so you can list multiple items in a single session without reopening the market for each one. |
+| **TradeMarketPriceConversionFeature** | Displays trade market prices converted to your preferred emerald denomination (LE, EB, E) automatically. |
+| **TradeMarketPriceMatchFeature** | Suggests a listing price that matches or undercuts the current lowest offer for that item, visible directly in the sell dialog. |
+| **TradeMarketQuickSearchFeature** | Adds a hotkey to instantly search the trade market for the item you are currently hovering over in your inventory. |
+
+---
+
+## Accessing the Trade Market
+
+The Trade Market is located at **Troms** and other major cities. Walk up to the Trade Market NPC and interact to open the market screen.
+
+---
+
+## Making a Trade
+
+<Steps>
+  <Step title="Open your inventory and find the item">
+    Hover over the item you want to buy or sell. If **TradeMarketQuickSearchFeature** is enabled, press the configured hotkey to jump directly to the search results for that item.
+  </Step>
+  <Step title="Check the current price">
+    In the trade market search results, Wynntils annotates each listing with the converted emerald value via **TradeMarketPriceConversionFeature**, so you can compare prices without manual math.
+  </Step>
+  <Step title="List your item for sale">
+    Select *Sell* and choose your item. **TradeMarketPriceMatchFeature** will suggest a competitive price in the listing dialog. Adjust if needed, then confirm.
+  </Step>
+  <Step title="Bulk list additional items">
+    With **TradeMarketBulkSellFeature** active, continue adding items to the current sell session without closing the market screen between each listing.
+  </Step>
+  <Step title="Complete the transaction">
+    Confirm all listings. Sold items will deposit emeralds into your trade market balance, retrievable from the market NPC.
+  </Step>
+</Steps>
+
+---
+
+## Tips
+
+- Use **TradeMarketQuickSearchFeature** from your bank or storage screen to research prices before you commit to selling.
+- **TradeMarketPriceMatchFeature** refreshes its suggestion each time you open the sell dialog — check it again if time has passed since your last lookup.
+- Combine **TradeMarketPriceConversionFeature** with [InventoryEmeraldCountFeature](/features/inventory) to keep a running balance view while you shop.

@@ -1,0 +1,60 @@
+---
+title: "World Map"
+description: "Full-screen interactive map of the Wynncraft world with zoom, pan, territory layers, and waypoint placement."
+---
+
+The **World Map** feature opens a full-screen, interactive map of the entire Wynncraft world. You can zoom and pan freely, inspect territory ownership, switch to the guild map layer, and click anywhere to place a waypoint.
+
+## Opening the map
+
+<Steps>
+  <Step title="Press the map keybind">
+    Press `M` (default) while in-game to open the world map. You can reassign this in **Controls** or the Wynntils key bind settings.
+  </Step>
+  <Step title="Or use the command">
+    Run `/wynntils` and navigate to the map, or open the map directly via the Wynntils menu. POI provider management is also available through `/map poiProvider`.
+  </Step>
+  <Step title="Zoom and pan">
+    Scroll the mouse wheel to zoom in or out. Click and drag to pan around the world.
+  </Step>
+  <Step title="Place a waypoint">
+    Right-click any location on the map to set a waypoint there. The compass and distance overlay will immediately start guiding you to that spot. See [Waypoints & Compass](/features/waypoints) for details.
+  </Step>
+</Steps>
+
+## Map layers
+
+<CardGroup cols={2}>
+  <Card title="World Map" href="/features/map">
+    The default layer shows terrain, POIs, service locations, loot chests, and player-created markers across the Wynncraft world.
+  </Card>
+  <Card title="Guild Map" href="/features/territories">
+    Switch to the guild layer (`GuildMapFeature`) to see territory boundaries, ownership colors, and attack timer overlays.
+  </Card>
+</CardGroup>
+
+## Related features
+
+### BeaconBeamFeature
+
+`BeaconBeamFeature` renders a tall colored beam in the 3D world above any active waypoint or marked location. This makes it easy to spot a target across large distances without keeping the map open.
+
+### WorldWaypointDistanceFeature
+
+`WorldWaypointDistanceFeature` draws a distance label directly on your screen in the direction of the active waypoint, updated in real time as you move. See [Waypoints & Compass](/features/waypoints) for full configuration details.
+
+## POI providers
+
+The `/map poiProvider` command lets you manage custom POI data sources loaded from external URLs:
+
+| Subcommand | Description |
+| --- | --- |
+| `add <name> <url>` | Register a new custom POI provider by URL. |
+| `remove <name>` | Remove a registered provider. |
+| `list` | List all registered providers and their enabled state. |
+| `toggle <name>` | Enable or disable a provider without removing it. |
+| `reload` | Re-fetch data from all registered providers. |
+
+<Note>
+  Custom POI providers are fetched from the network when the map loads. If a provider URL becomes unreachable, the POIs from that source will not appear until the provider is reachable again.
+</Note>

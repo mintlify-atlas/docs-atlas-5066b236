@@ -1,0 +1,66 @@
+---
+title: "Architecture"
+description: "How Wynntils organises its internals: Handlers, Managers, Models, Services, and Features."
+---
+
+Wynntils uses a **component-based architecture**. Every subsystem is a singleton that registers itself at startup and communicates through a shared event bus.
+
+## The four core component types
+
+All four types implement `CoreComponent` and are declared in `com.wynntils.core.components`.
+
+| Type | Role |
+|------|------|
+| **Handler** | Low-level Minecraft event listeners. Intercept raw game events and normalise them for the rest of the system. |
+| **Manager** | Cross-cutting infrastructure — config persistence, notifications, translation, connection state, etc. |
+| **Model** | Game-state abstractions. Parse Wynncraft-specific packets and chat messages into typed, queryable data. |
+| **Service** | External integrations and long-running background tasks (API calls, caching, web requests). |
+
+Each type has a companion registry class (`Handlers`, `Managers`, `Models`, `Services`) that holds the canonical singleton instances and is initialised by `WynntilsMod` at startup.
+
+---
+
+## Event bus
+
+Wynntils uses the **NeoForge EventBus** (version `8.0.5` as of this writing). Components subscribe to events by annotating methods with `@SubscribeEvent`:
+
+```java
+@SubscribeEvent
+public void onChatReceived(ChatMessageReceivedEvent event) {
+    // react to a normalised chat message
+}
+```
+
+Handlers typically listen to raw Minecraft/NeoForge events and re-fire higher-level Wynntils events. Models and Features then consume those higher-level events.
+
+---
+
+## Features — the user-facing layer
+
+**Features** sit on top of the four core component types. A Feature is a self-contained piece of user-visible functionality (a HUD overlay, a utility toggle, etc.). Features can:
+
+- Subscribe to events from Handlers and Models.
+- Read state from Models and Services.
+- Declare `@Persisted` config fields that are automatically saved and exposed in the in-game settings screen.
+
+See [Adding Features](/contributing/adding-features) for how to create one.
+
+---
+
+## Component interaction diagram
+
+```
+  Raw Minecraft/NeoForge events
+           │
+      [ Handlers ]  ──fire──▶  Wynntils events
+                                     │
+              ┌──────────────────────┤
+              │                      │
+         [ Models ]            [ Features ]
+         [ Services ]               (user-visible)
+         [ Managers ]
+```
+
+<Note>
+  Avoid coupling components of the same type directly. Prefer firing events that other components can observe, keeping dependencies explicit and testable.
+</Note>

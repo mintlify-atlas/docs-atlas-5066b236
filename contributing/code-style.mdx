@@ -1,0 +1,76 @@
+---
+title: "Code Style"
+description: "Formatting rules, naming conventions, and the pull request process for Wynntils."
+---
+
+Wynntils uses [Spotless](https://github.com/diffplug/spotless) with the Palantir engine for automated formatting. Beyond what Spotless enforces, there are several conventions all contributors must follow.
+
+## General rules
+
+### Braces
+
+Always include braces for control statements (`if`, `for`, `while`, etc.).
+
+The only exception: you may omit braces on an `if` statement when **all** of the following are true:
+- The body fits on a single line.
+- The body contains only a control-flow statement (`return`, `continue`, or `break`).
+- There is no `else` clause.
+
+```java
+// OK — single-line control flow, no else
+if (player == null) return;
+
+// Required — has an else clause
+if (player == null) {
+    return;
+} else {
+    doSomething();
+}
+```
+
+### Field declarations
+
+- Keep `final` and non-final fields in separate blocks.
+- Declare each field on its own line — `private final int a, b;` is not allowed.
+
+### Method ordering
+
+A recommended ordering within a class:
+
+1. `public` methods (including `@SubscribeEvent` handlers)
+2. `protected` methods
+3. `private` methods
+
+Adapt to the surrounding code when a file already uses a different convention.
+
+### Adapting to context
+
+Read nearby files before writing new code. Wynntils sometimes uses conventions not captured here, and matching the local style reduces review churn.
+
+---
+
+## Commit and PR conventions
+
+PR titles must follow the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification. PRs with non-conforming titles **will not appear in release logs** and will fail the auto-build.
+
+Examples of valid PR titles:
+
+```
+feat(map): add fast-travel waypoint support
+fix(gear): correct durability parsing for mythic items
+refactor(combat): extract damage source logic into helper
+```
+
+---
+
+## Pull request process
+
+1. Keep changes focused — only modify code relevant to your goal.
+2. Run `./gradlew spotlessCheck` before opening a PR.
+3. Open a PR against the `main` branch.
+4. A **Wynntils team member** will review your code. At least **one approval** from a team member who interacted with the PR is required before merging.
+5. Be prepared to revise your code based on review feedback.
+
+<Note>
+  If you are unsure what to work on, check the [issues page](https://github.com/Wynntils/Wynntils/issues) or ask in the [Wynntils Discord](https://discord.gg/wynntils). Comment on an issue before starting work — some are more complex than they appear.
+</Note>

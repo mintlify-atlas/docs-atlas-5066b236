@@ -1,0 +1,38 @@
+---
+title: "Spell Features"
+description: "Wynntils spell casting helpers: input overlays, cast confirmation messages, and quick-cast keybinds."
+---
+
+Wynncraft spells are cast by entering right-click sequences (e.g. right, left, right). Wynntils adds overlays and features to make spell casting smoother and more visible.
+
+<CardGroup cols={2}>
+  <Card title="Spell Inputs Overlay" icon="keyboard" href="/concepts/overlays">
+    Displays your current right-click input sequence on screen as you type it, so you always know where you are in a spell sequence without memorizing patterns.
+  </Card>
+  <Card title="Spell Cast Message Overlay" icon="message" href="/concepts/overlays">
+    Shows a brief confirmation message overlay each time a spell is successfully cast, including the spell name. Replaces the default chat-based spell confirmation.
+  </Card>
+  <Card title="Quick Cast Feature" icon="bolt" href="/features/combat">
+    Binds individual spells to single keybinds, removing the need to manually enter the full right-click sequence mid-combat.
+  </Card>
+</CardGroup>
+
+## Spell Inputs Overlay
+
+The **SpellInputsOverlay** renders your active right-click input sequence as icons or text directly on your HUD. Each step in the sequence lights up as you press it, helping you track multi-step spells like `R → L → R`.
+
+Enable it from the Wynntils **Overlays** editor and position it wherever is most visible during combat — typically near the center of the screen or above the hotbar.
+
+## Spell Cast Message Overlay
+
+The **SpellCastMessageOverlay** replaces the chat notification for spell casts with an on-screen message that appears briefly then fades. This keeps your chat clean while still confirming successful casts.
+
+Configuration options include font size, position, and display duration.
+
+## Quick Cast
+
+See [Combat Features → Quick Cast](/features/combat) for full details on configuring spell keybinds.
+
+<Tip>
+  Position the Spell Inputs overlay near your crosshair so you can track inputs without moving your eyes away from the action.
+</Tip>

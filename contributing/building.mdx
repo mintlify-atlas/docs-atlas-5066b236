@@ -1,0 +1,79 @@
+---
+title: "Building"
+description: "Compile Wynntils locally and keep your code formatted with Spotless."
+---
+
+## Building the mod
+
+Run the following command from the repository root to build both loaders at once:
+
+```bash
+./gradlew buildDependents
+```
+
+Artifacts are placed in:
+
+| Loader | Output directory |
+|--------|-----------------|
+| Fabric | `fabric/build/libs/` |
+| NeoForge | `neoforge/build/libs/` |
+
+Each build produces several jars. Use the one ending with the loader name — for example `wynntils-VERSION-fabric.jar` or `wynntils-VERSION-neoforge.jar`.
+
+### Build a single loader
+
+<CodeGroup>
+  ```bash Fabric
+  ./gradlew :fabric:build
+  ```
+
+  ```bash NeoForge
+  ./gradlew :neoforge:build
+  ```
+</CodeGroup>
+
+---
+
+## Code formatting with Spotless
+
+Wynntils enforces formatting via [Spotless](https://github.com/diffplug/spotless) using the **Palantir** engine. GitHub Actions runs Spotless on every PR and pushes a fix commit automatically if violations are found.
+
+### Check and apply locally
+
+<CodeGroup>
+  ```bash Check only
+  ./gradlew spotlessCheck
+  ```
+
+  ```bash Apply fixes
+  ./gradlew spotlessApply
+  ```
+</CodeGroup>
+
+### IntelliJ plugin
+
+Install the [Spotless Gradle plugin](https://plugins.jetbrains.com/plugin/18321-spotless-gradle) to run `spotlessApply` for the active editor file without leaving the IDE.
+
+### Git pre-commit hook
+
+To catch formatting issues before every commit, register the bundled hook:
+
+```bash
+git config core.hooksPath utils/git-hooks
+```
+
+<Note>
+  The Palantir IntelliJ plugin is currently broken. Use `spotlessApply` or the Spotless Gradle plugin instead.
+</Note>
+
+---
+
+## Decompiled Minecraft sources
+
+The project uses [Vineflower for Loom](https://github.com/Juuxel/loom-vineflower) for higher-quality decompiled sources. Generate them with:
+
+```bash
+./gradlew genSourcesWithVineflower
+```
+
+Attach `minecraft-project-@common-merged-named-sources.jar` in IntelliJ to enable source navigation.

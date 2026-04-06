@@ -1,0 +1,60 @@
+---
+title: "Development Setup"
+description: "Get your local environment ready to contribute to Wynntils."
+---
+
+Wynntils targets Minecraft **1.21.11** and is built with [Architectury](https://github.com/architectury), supporting both **Fabric** and **NeoForge** loaders.
+
+<Note>
+  Architectury Loom supports **IntelliJ IDEA** and **VSCode** only. Eclipse is not supported upstream.
+</Note>
+
+## Prerequisites
+
+- **Java 21** — check `gradle.properties` for the authoritative `java_version` value.
+- **IntelliJ IDEA** (recommended) or VSCode.
+- A Wynncraft-enabled Minecraft account for testing.
+
+## Setup
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/Wynntils/Wynntils.git
+    cd Wynntils
+    ```
+  </Step>
+
+  <Step title="Configure IntelliJ IDEA">
+    Before running any Gradle tasks, open **Project Structure** and set the SDK to **Java 21**. Choose **JetBrains Runtime** for best compatibility.
+
+    Then go to **Settings → Build Tools → Gradle** and ensure **Gradle JVM** is set to the project SDK.
+  </Step>
+
+  <Step title="Import as a Gradle project">
+    Open the repository root in your IDE as a Gradle project. If dependencies are not resolved automatically, run:
+
+    ```bash
+    ./gradlew --refresh-dependencies
+    ```
+  </Step>
+
+  <Step title="Authenticate with DevAuth">
+    [DevAuth](https://github.com/DJtheRedstoner/DevAuth) is pre-configured. When you launch a run configuration for the first time, a Microsoft login link is printed to the console. After logging in once, authentication is cached for future runs.
+
+    To use an alternate account, add `-Ddevauth.account=alt` to your JVM arguments or edit `.devauth/config.toml`.
+  </Step>
+
+  <Step title="(Optional) Enable Hotswap Agent">
+    [Hotswap Agent 1.4.2](https://github.com/HotswapProjects/HotswapAgent/releases/tag/1.4.2-SNAPSHOT) enables live class reloading without restarting the game.
+
+    1. Download the jar and rename it to `hotswap-agent.jar` — do **not** unpack it.
+    2. Add `wynntils.hotswap=true` to your personal `~/.gradle/gradle.properties` (or `%USERPROFILE%\.gradle\gradle.properties` on Windows).
+    3. Set the run configuration to use the patched JDK and verify Hotswap Agent logs appear on startup.
+    4. To apply changes, press **Build** (not Rerun/Restart) in IntelliJ.
+  </Step>
+</Steps>
+
+<Tip>
+  Run configurations for both Fabric and NeoForge are generated automatically after the initial Gradle sync. You may need to restart your IDE once.
+</Tip>

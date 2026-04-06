@@ -1,0 +1,59 @@
+---
+title: "Item Tooltips"
+description: "Wynntils tooltip features that enrich item information, enable comparisons, and clean up the default tooltip display."
+---
+
+Wynntils replaces and extends vanilla item tooltips with richer stat breakdowns, comparison tools, and display controls.
+
+<CardGroup cols={2}>
+  <Card title="ItemStatInfoFeature" icon="chart-bar">
+    Renders a full stat breakdown inside item tooltips, including roll percentages, reroll costs, and min/max ranges for every identified stat.
+  </Card>
+  <Card title="ItemCompareFeature" icon="arrows-left-right">
+    Hold a configurable key while hovering an item to open a side-by-side comparison with the item currently equipped in the same slot.
+  </Card>
+  <Card title="ItemGuessFeature" icon="magnifying-glass">
+    For unidentified items, estimates the possible stat ranges and shows a probability distribution so you can decide whether to identify.
+  </Card>
+  <Card title="TooltipFittingFeature" icon="expand">
+    Automatically scales or repositions tooltips that would overflow the screen edge, keeping all text readable at any resolution.
+  </Card>
+  <Card title="TooltipVanillaHideFeature" icon="eye-slash">
+    Selectively hides vanilla tooltip sections (lore, enchantments, attributes) that Wynntils replaces with its own richer equivalents.
+  </Card>
+</CardGroup>
+
+---
+
+## Feature Details
+
+### ItemStatInfoFeature
+
+Each stat line is annotated with:
+- **Roll %** — where the rolled value falls between the item's min and max.
+- **Color coding** — green for high rolls, red for low rolls.
+- **Reroll cost** — the number of Tomes of Uncertainty needed.
+
+### ItemCompareFeature
+
+Comparison is triggered by holding the configured key (default: `Shift`) while hovering an item.
+- Stats better than the equipped item are highlighted green.
+- Stats worse than the equipped item are highlighted red.
+- Works for armor, weapons, and accessories.
+
+### ItemGuessFeature
+
+Unidentified items display a stat probability panel showing:
+- Minimum and maximum possible values for each stat.
+- A rough likelihood of high vs. low rolls based on item tier.
+
+### TooltipFittingFeature
+
+Handles edge cases where long tooltips (e.g., mythic items with many stats) clip outside the game window. No configuration required — it activates automatically when overflow is detected.
+
+### TooltipVanillaHideFeature
+
+Configure exactly which vanilla sections to suppress in the feature settings:
+- `lore` — removes the raw NBT lore lines Wynncraft uses internally.
+- `enchantments` — hides enchantment lines replaced by Wynntils stat display.
+- `item_type` — hides the vanilla item type line (e.g., "Diamond Sword").

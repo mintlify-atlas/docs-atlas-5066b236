@@ -1,80 +1,128 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick Start"
+description: "Get up and running with Wynntils after installation. Learn how to open the Wynntils menu, enable and configure features, and position your overlays."
 ---
 
-## Get started in three steps
+This guide assumes you have already installed Wynntils. If not, see the [installation guide](/installation) first.
 
-Get your documentation site running locally and make your first customization.
+## Launch and connect
 
-### Step 1: Set up your local environment
+<Steps>
+  <Step title="Launch Minecraft with your mod loader profile">
+    Start Minecraft using the Fabric or NeoForge profile for **1.21.11**. Watch the game log for a line like:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```text
+    [Wynntils] Wynntils: Starting version vX.Y.Z (using FABRIC on Minecraft 1.21.11)
+    ```
 
-### Step 2: Deploy your changes
+    This confirms Wynntils loaded successfully. The mod initializes its managers, models, and handlers during this startup phase — no additional action is required from you.
+  </Step>
+  <Step title="Connect to Wynncraft">
+    Join the Wynncraft server at `play.wynncraft.com`. Wynntils finishes its feature initialization after resources (including language files) finish loading. When you connect to Wynncraft, the mod authenticates with its online services and displays a brief status message in chat.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    <Note>
+      Wynntils features activate on Wynncraft only. Connecting to other servers will not trigger overlays or most feature logic.
+    </Note>
+  </Step>
+  <Step title="Confirm initialization">
+    After connecting, run the following command to verify the version and confirm everything is working:
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    ```text
+    /wynntils version
+    ```
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    Wynntils will respond with the currently installed version number.
+  </Step>
+</Steps>
 
-### Step 3: Go live
+## The Wynntils menu
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+The Wynntils menu is the central hub for all configuration. You can open it two ways:
+
+- Run `/wynntils menu` (or just `/wynntils`) in chat.
+- Click the **Wynntils** button that appears on the pause screen (added by the `WynncraftPauseScreenFeature`).
+
+<Note>
+  `/wynntils` is the primary command for accessing all Wynntils functionality. Running it without subcommands opens the help listing, which includes every available subcommand. Use `/wynntils menu` to open the graphical configuration screen directly.
+</Note>
+
+From the menu you can browse all available features, toggle them on or off, and adjust their settings.
+
+## Enabling and configuring features
+
+<Steps>
+  <Step title="Open the Wynntils menu">
+    Run `/wynntils menu` or use the pause screen button to open the configuration interface.
+  </Step>
+  <Step title="Browse feature categories">
+    Features are organized into categories — overlays, combat, chat, inventory, map, and more. Select a category to see the features inside it.
+  </Step>
+  <Step title="Toggle a feature on or off">
+    Click a feature to expand its settings. Use the toggle at the top of its panel to enable or disable it. Changes take effect immediately without restarting.
+  </Step>
+  <Step title="Adjust per-feature settings">
+    Each feature exposes its own configuration options — colors, thresholds, key bindings, and display preferences. Settings are saved automatically and persist across sessions.
+
+    <Tip>
+      Some features support per-character settings, meaning you can have different configurations for each of your Wynncraft characters. Check a feature's options panel for a per-character toggle.
+    </Tip>
+  </Step>
+</Steps>
+
+## Configuring overlays
+
+Overlays are on-screen HUD elements drawn over the game world. Wynntils includes over 30 overlays covering health and mana bars, status effects, XP trackers, raid progress, combat notifications, party member info, and more.
+
+<Steps>
+  <Step title="Open the overlay editor">
+    From the Wynntils menu, navigate to the overlay management section, or run:
+
+    ```text
+    /wynntils menu
+    ```
+
+    and select the overlay editor from within the interface.
+  </Step>
+  <Step title="Select an overlay">
+    Enabled overlays appear on-screen. Click an overlay in the editor to select it. A selection box appears around the element.
+  </Step>
+  <Step title="Move the overlay">
+    Click and drag the selected overlay to reposition it anywhere on screen. Wynntils saves the position automatically.
+  </Step>
+  <Step title="Resize the overlay">
+    Drag the resize handle (corner of the selection box) to adjust the overlay's size. Not all overlays support manual resizing — those that do will show a resize handle when selected.
+  </Step>
+  <Step title="Reset or disable an overlay">
+    To reset an overlay to its default position, use the reset option in its context menu. To hide an overlay without disabling its underlying feature, disable the overlay directly from its settings panel.
+  </Step>
+</Steps>
+
+## Useful commands reference
+
+The `/wynntils` command exposes the following subcommands:
+
+| Command | Description |
+| --- | --- |
+| `/wynntils menu` | Opens the Wynntils graphical menu |
+| `/wynntils version` | Shows the installed Wynntils version |
+| `/wynntils map` | Opens the full-screen world map |
+| `/wynntils guildmap` | Opens the guild territory map |
+| `/wynntils update` | Updates Wynntils to the latest version |
+| `/wynntils reauth` | Re-authorizes Wynntils online services (Athena and Hades) |
+| `/wynntils reloadcaches` | Clears and re-downloads all cached online data |
+| `/wynntils clearcaches` | Clears all caches and closes the game |
+| `/wynntils status` | Shows Wynntils server status |
+| `/wynntils token` | Provides a link for creating a Wynntils account |
+| `/wynntils donate` | Provides a link to the Wynntils Patreon |
+| `/wynntils discord` | Prints the Discord server invite link |
+| `/wynntils downloads` | Opens the downloads progress screen |
+| `/wynntils gearsharing` | Opens the gear sharing settings screen |
+| `/wynntils crowdsourcing` | Opens the crowd-sourcing settings screen |
+| `/wynntils secrets` | Opens the secrets screen |
+| `/wynntils help` | Lists all available commands |
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+- Explore the [features overview](/features/minimap) to learn about specific feature categories.
+- Read [HUD & Overlays](/features/overlays) for a full list of available overlays and their options.
+- Check [Combat tools](/features/combat) to set up spell quick-cast and other combat enhancements.

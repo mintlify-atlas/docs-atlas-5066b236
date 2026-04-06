@@ -1,0 +1,71 @@
+---
+title: "Waypoints & Compass"
+description: "Set waypoints by command or map click, follow the compass overlay, and track distance to your destination in real time."
+---
+
+Wynntils provides a full waypoint and compass system: set a destination by clicking the map or running a command, then follow a compass direction indicator and an on-screen distance label to your target.
+
+## Setting a waypoint
+
+<Steps>
+  <Step title="Click on the map">
+    Open the [World Map](/features/map) (`M` by default) and right-click any location to instantly place a waypoint there.
+  </Step>
+  <Step title="Or use /compass">
+    Run `/compass` in chat to set a waypoint by coordinates, POI name, territory name, or service type:
+
+    ```
+    /compass x <x> z <z>         — set by coordinates
+    /compass place <name>         — set to a named place or POI
+    /compass territory <name>     — set to a territory
+    /compass service <type>       — set to a service location (bank, dungeon, etc.)
+    ```
+  </Step>
+  <Step title="Follow the compass overlay">
+    Once a waypoint is set, the compass overlay on your screen points toward your destination. The direction updates in real time as you move and turn.
+  </Step>
+  <Step title="Clear the waypoint">
+    Run `/compass clear` to remove the active waypoint, or right-click the waypoint marker on the map.
+  </Step>
+</Steps>
+
+## Distance display
+
+`WorldWaypointDistanceFeature` renders the distance to your active waypoint directly in the world — the label floats above the destination marker in 3D space and updates as you walk. Enable it in the Wynntils menu under the **Map** category.
+
+`BeaconBeamFeature` complements this with a tall colored beam visible above the waypoint location, making it easy to spot across hills or dense terrain. See [World Map](/features/map) for more on beacon beams.
+
+<Tip>
+  The minimap also shows a directional arrow along its border pointing at any out-of-range waypoint, along with a distance label. This is useful for quick glances without looking at the full compass overlay. See [Minimap](/features/minimap) for configuration.
+</Tip>
+
+## Sharing waypoints
+
+Use `/compass share <target>` to send your current compass waypoint to a player, your party, or your guild:
+
+```
+/compass share party          — share with all party members
+/compass share guild          — share with all guild members
+/compass share <player>       — share with a specific player
+```
+
+## Locating nearby POIs
+
+The `/locate` command searches for the nearest POI of a given type and sets your compass to it:
+
+```
+/locate <service>             — locate the nearest service (e.g. bank, blacksmith)
+```
+
+<AccordionGroup>
+  <Accordion title="Waypoint management">
+    Custom waypoints you create on the map are stored in `MainMapFeature` as `CustomPoi` entries. Open the map, right-click a waypoint marker, and select **Edit** or **Delete** to manage saved waypoints.
+  </Accordion>
+  <Accordion title="Navigating to territories">
+    Use `/compass territory <name>` with tab-completion to set a waypoint on any guild territory. This is helpful when responding to a defense alert from `TerritoryDefenseMessageFeature`. See [Territories](/features/territories) for context.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  The compass overlay requires `MainMapFeature` to be enabled. If the compass direction indicator is not visible, check that the feature is active in the Wynntils menu under **Map**.
+</Note>

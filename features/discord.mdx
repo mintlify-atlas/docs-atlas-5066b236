@@ -1,0 +1,48 @@
+---
+title: "Discord Rich Presence"
+description: Display your Wynncraft activity in Discord so friends can see your character, level, world, and current activity at a glance.
+---
+
+The **Discord Rich Presence** feature integrates Wynntils with Discord's Rich Presence API to show live Wynncraft status on your Discord profile.
+
+## What Is Shown
+
+| Field | Example |
+|---|---|
+| Character class & level | `Archer — Level 84` |
+| Current world | `WC7` |
+| Current location / territory | `Detlas Suburbs` |
+| Activity (questing, combat…) | Updated in real time |
+
+## Enabling Discord Rich Presence
+
+<Steps>
+  <Step title="Ensure Discord is Running">
+    Discord Rich Presence requires the Discord desktop app to be open **before** launching Minecraft. The web app does not support Rich Presence.
+  </Step>
+
+  <Step title="Enable the Feature">
+    Open the Wynntils menu, go to **Feature Settings**, and toggle on **Discord Rich Presence**.
+  </Step>
+
+  <Step title="Log in to Wynncraft">
+    Join a Wynncraft world and select a character. Discord will begin displaying your status within a few seconds.
+  </Step>
+</Steps>
+
+## Configuration Options
+
+| Option | Default | Description |
+|---|---|---|
+| `displayCharacterInfo` | `true` | Shows character class and level in the presence. |
+| `displayWorld` | `true` | Shows the current world (e.g. `WC7`). |
+| `displayLocation` | `true` | Shows the territory or region you are in. |
+| `disableInStream` | `true` | Automatically hides presence details when Stream Mode is active. |
+
+<Note>
+  Discord must be running before Minecraft is launched. If you start Discord after Minecraft, restart the game for Rich Presence to connect.
+</Note>
+
+<Tip>
+  Enable `disableInStream` to automatically suppress your in-game details when you activate Wynncraft's Stream Mode, protecting your privacy during live streams.
+</Tip>

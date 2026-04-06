@@ -1,0 +1,319 @@
+---
+title: "Functions"
+description: "Scriptable value providers that read live game state and can be composed into template expressions for info boxes and overlay conditions."
+keywords: ["functions", "templates", "info box", "expressions", "dynamic data"]
+---
+
+A **Function** is a named value provider that reads data from the current game state and returns a typed result. Functions are the building blocks of **template expressions**, which you write in [info boxes](/concepts/overlays) and overlay enabled-template fields to display or react to live game data.
+
+Every function has:
+- A **name** in `lower_snake_case` derived from its class name.
+- A **return type** (e.g. `Integer`, `Double`, `String`, `Boolean`, `CappedValue`).
+- Zero or more **arguments** (required or optional) that parameterise the result.
+- Optional **aliases** — alternative names you can use in templates.
+
+## Template syntax
+
+Template expressions are written inside curly braces `{ }`. Everything outside braces is treated as literal text.
+
+```text
+HP: {health} / {health_max}   Mana: {mana}/{mana_max}
+```
+
+Arguments are passed in parentheses after the function name:
+
+```text
+Class: {class(uppercase=true)}
+```
+
+Format specifiers can be appended after a colon to control decimal places:
+
+```text
+Speed: {bps:1} blocks/s
+```
+
+You can nest function calls, use arithmetic, and apply conditional logic inside a single expression because the template engine supports a full expression language:
+
+```text
+{if(health_pct < 0.25; "&cLow health!"; "&aHP OK")}
+```
+
+<Tip>
+  Use `/function <functionName>` in chat to evaluate a function immediately and see its current return value. This is the fastest way to verify a function name or check what arguments it accepts.
+</Tip>
+
+## Using functions in info boxes
+
+Info boxes (provided by the `InfoBoxFeature`) display arbitrary template expressions on screen. To set an info box's content:
+
+<Steps>
+  <Step title="Enable the Info Box feature">
+    Ensure `InfoBoxFeature` is enabled in the Wynntils menu under the **Overlays** category.
+  </Step>
+  <Step title="Open the overlay editor">
+    Press the Wynntils keybind and select **Edit Overlays**. Click on an existing info box or create a new one.
+  </Step>
+  <Step title="Set the content template">
+    Enter your template in the **Content** field. For example:
+
+    ```text
+    &6HP: &c{health}&7/{health_max}  &bMana: {mana}/{mana_max}
+    ```
+  </Step>
+  <Step title="Preview and save">
+    The overlay updates in real time as you edit. Close the editor to save.
+  </Step>
+</Steps>
+
+The same template syntax is used in the **Enabled Template** field on any overlay, where the expression must evaluate to a `Boolean`.
+
+## Function categories
+
+### Character
+
+Functions that expose your character's core stats and state.
+
+| Function | Return type | Description |
+|----------|-------------|-------------|
+| `health` | `Integer` | Current health. |
+| `health_max` | `Integer` | Maximum health. |
+| `health_pct` | `Double` | Health as a fraction (0–1). |
+| `capped_health` | `CappedValue` | Current and maximum health as a pair. |
+| `mana` | `Integer` | Current mana. |
+| `mana_max` | `Integer` | Maximum mana. |
+| `mana_pct` | `Double` | Mana as a fraction (0–1). |
+| `capped_mana` | `CappedValue` | Current and maximum mana as a pair. |
+| `sprint` | `CappedValue` | Current sprint / exhaustion level. |
+| `class` | `String` | Your current class name. Accepts `uppercase` and `showReskinnedName` arguments. |
+| `id` | `String` | Your character ID. |
+| `bps` | `Double` | Movement speed in blocks per second (all axes). |
+| `bps_xz` | `Double` | Movement speed in blocks per second (horizontal only). |
+| `is_riding_horse` | `Boolean` | Whether you are currently riding a horse. |
+| `powder_special_charge` | `CappedValue` | Powder special charge level. |
+
+Class-specific ability bar functions (only non-empty when the relevant ability is active): `capped_blood_pool`, `capped_focus`, `capped_mana_bank`, `capped_awakened_progress`, `capped_corrupted`, `capped_distortion`, `capped_holy_power`, `capped_ophanim`, `capped_momentum`, `momentum`, `commander_duration`, `commander_activated`, `mirror_image_duration`, `mirror_image_clone(cloneNumber)`, `ophanim_orb(orbNumber)`, `ophanim_active`, `ophanim_healing_percent`, `hummingbirds_state`.
+
+Objective functions: `guild_objective_score`, `guild_objective_goal`, `guild_objective_event_bonus`, `personal_objective_score(index)`, `personal_objective_goal(index)`.
+
+---
+
+### Combat
+
+Functions that track damage output and combat statistics.
+
+| Function | Aliases | Return type | Description |
+|----------|---------|-------------|-------------|
+| `area_damage_per_second` | `adps` | `Long` | Current DPS in the surrounding area. |
+| `area_damage_average(seconds)` | `adavg` | `Double` | Average area DPS over the last N seconds (default 10). |
+| `total_area_damage(seconds)` | `total_dmg`, `tdmg` | `Double` | Total area damage over the last N seconds. |
+| `kills_per_minute` | — | `Integer` | Kill rate over the last minute. |
+| `blocks_above_ground` | `agl`, `above_ground_level` | `Double` | How many blocks you are above the ground. |
+
+---
+
+### Combat XP
+
+Functions for tracking combat XP gain.
+
+Example: `combat_xp`, `combat_xp_pct`, `capped_combat_xp`, `combat_level`, `combat_xp_per_minute`.
+
+---
+
+### World
+
+Functions that expose information about the current Wynncraft world and server.
+
+| Function | Aliases | Return type | Description |
+|----------|---------|-------------|-------------|
+| `current_world` | `world` | `String` | The name of the current world (e.g. `WC1`). |
+| `world_uptime(worldName)` | — | `String` | How long the given world has been running. |
+
+Additional world functions cover: territories, bonus totems, token gatekeepers, and territory profiles.
+
+---
+
+### Activity
+
+Functions related to quests, dungeons, loot runs, and other in-game activities.
+
+Examples: `activity_name`, `activity_type`, `activity_status`, `activity_tracked`.
+
+---
+
+### Lootrun
+
+Functions that read the state of an active loot run.
+
+Examples: `lootrun_state`, `lootrun_challenges`, `lootrun_chests`, `lootrun_time`.
+
+---
+
+### Raid
+
+Functions for the current raid encounter.
+
+Examples: `raid_name`, `raid_room_name`, `raid_challenge`, `raid_time_elapsed`.
+
+---
+
+### Profession
+
+Functions that expose profession levels and XP.
+
+Examples: `profession_level(name)`, `profession_xp(name)`, `profession_xp_pct(name)`.
+
+---
+
+### Inventory
+
+Functions that inspect your current inventory.
+
+Examples: `emeralds`, `liquid_emeralds`, `ingredient_pouch_slots`, `ingredient_pouch_used`, `item_count(name)`.
+
+---
+
+### Social
+
+Functions that expose party and guild information.
+
+Examples: `party_size`, `in_party`, `party_member_name(index)`, `guild_name`, `guild_rank`.
+
+---
+
+### Guild
+
+Functions for guild-specific data.
+
+Examples: `guild_level`, `guild_xp`, `guild_xp_pct`, `guild_member_count`.
+
+---
+
+### Spell
+
+Functions related to spell casting.
+
+Examples: `spell_name(slot)`, `spell_mana_cost(slot)`.
+
+---
+
+### Status effects
+
+Functions that read active buffs and debuffs.
+
+Examples: `status_effect_active(name)`, `status_effect_duration(name)`, `status_effect_stacks(name)`.
+
+---
+
+### Bomb
+
+Functions for active bomb events.
+
+Examples: `bomb_type`, `bomb_server`, `bomb_timer`.
+
+---
+
+### Hades party
+
+Functions that expose data about Hades-linked party members.
+
+Examples: `hades_party_size`, `hades_member_health(index)`, `hades_member_name(index)`.
+
+---
+
+### Environment
+
+Functions that reflect environment state such as location and time.
+
+Examples: `x(location)`, `y(location)`, `z(location)`, `my_loc`, `facing`.
+
+---
+
+### Minecraft
+
+Functions exposing base Minecraft client data.
+
+Examples: `fps`, `ping`, `current_time`, `server_ip`.
+
+---
+
+### Mount
+
+Functions for mount state.
+
+Examples: `mount_speed`, `mount_health`.
+
+---
+
+### War
+
+Functions for the current war battle.
+
+Examples: `war_timer`, `war_defense_type`, `war_territory`.
+
+---
+
+### World events
+
+Functions for ongoing world events.
+
+Examples: `world_event_active`, `world_event_name`.
+
+---
+
+### Statistic
+
+Functions for Wynntils-tracked lifetime statistics.
+
+Examples: `statistic(key)`.
+
+---
+
+### Generic functions
+
+Generic functions are utility functions that operate on values produced by other functions rather than reading game state directly.
+
+<AccordionGroup>
+  <Accordion title="Math">
+    `add`, `subtract`, `multiply`, `divide`, `min`, `max`, `abs`, `round`, `floor`, `ceil`, `clamp`, `log`, `pow`, `sqrt`
+  </Accordion>
+  <Accordion title="Logic">
+    `and`, `or`, `not`, `if(condition; trueValue; falseValue)`
+  </Accordion>
+  <Accordion title="Conditional">
+    `equals`, `less_than`, `greater_than`, `less_than_or_equal`, `greater_than_or_equal`
+  </Accordion>
+  <Accordion title="String">
+    `concat`, `string`, `substring`, `string_length`, `trim`, `uppercase`, `lowercase`, `contains`, `starts_with`, `ends_with`, `replace`
+  </Accordion>
+  <Accordion title="Capped value">
+    `capped_current`, `capped_max`, `capped_pct` — extract the current value, maximum value, or percentage from a `CappedValue`.
+  </Accordion>
+  <Accordion title="Named value">
+    `named_name`, `named_value` — extract the name or value from a `NamedValue`.
+  </Accordion>
+  <Accordion title="Location">
+    `x(loc)`, `y(loc)`, `z(loc)` — extract individual coordinates from a location value.
+  </Accordion>
+  <Accordion title="Color">
+    `color(r; g; b)`, `gradient(value; min; max; fromColor; toColor)` — produce color values for use in color-template fields.
+  </Accordion>
+  <Accordion title="Time">
+    `time_format(seconds; pattern)` — format a duration in seconds using a pattern string.
+  </Accordion>
+  <Accordion title="Styled text">
+    Functions for applying Minecraft formatting codes to string values.
+  </Accordion>
+  <Accordion title="Ranged">
+    `in_range(value; min; max)` — check whether a value falls within a numeric range.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+### Wynn alphabet and font
+
+`WynnAlphabetFunctions` and `WynnFontFunctions` provide functions for encoding and rendering text in Wynncraft's custom character sets. These are primarily useful for cosmetic overlays.
+
+<Note>
+  Function names are derived automatically from the Java class name by stripping the `Function` suffix and converting `UpperCamelCase` to `lower_snake_case`. For example, `HealthMaxFunction` becomes `health_max`. Aliases (where they exist) are listed in the source and are interchangeable with the canonical name.
+</Note>

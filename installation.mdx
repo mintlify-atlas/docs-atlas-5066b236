@@ -1,0 +1,92 @@
+---
+title: "Installation"
+description: "Download and install Wynntils for Minecraft 1.21.11 on Fabric or NeoForge. Covers prerequisites, download sources, and mod loader setup."
+---
+
+Wynntils is available for **Fabric** and **NeoForge**. Both mod loaders target Minecraft **1.21.11**. Follow the path that matches your setup.
+
+<Warning>
+  Wynntils is a client-side mod built exclusively for the Wynncraft server. Installing it does not affect other servers you play on, but its features will only activate on Wynncraft.
+</Warning>
+
+## System requirements
+
+| Requirement   | Version      |
+| ------------- | ------------ |
+| Minecraft     | 1.21.11      |
+| Java          | 21           |
+| Mod loader    | Fabric or NeoForge (see below) |
+
+## Download
+
+The latest release is available from three sources. All sources publish the same jar files.
+
+- **Modrinth** — [modrinth.com/mod/wynntils](https://modrinth.com/mod/wynntils)
+- **CurseForge** — [curseforge.com/minecraft/mc-mods/wynntils](https://www.curseforge.com/minecraft/mc-mods/wynntils)
+- **GitHub Releases** — [github.com/Wynntils/Wynntils/releases](https://github.com/Wynntils/Wynntils/releases)
+
+Download the jar that matches your mod loader: look for `wynntils-VERSION-fabric.jar` or `wynntils-VERSION-neoforge.jar`.
+
+## Install
+
+<Tabs>
+  <Tab title="Fabric">
+    <Steps>
+      <Step title="Install Java 21">
+        Wynntils requires Java 21. The Minecraft launcher can download and manage Java automatically — check your installation profile settings and set the Java executable to Java 21 if it is not already selected.
+      </Step>
+      <Step title="Install Fabric Loader">
+        Download and run the Fabric installer from [fabricmc.net](https://fabricmc.net/use/installer/). Select Minecraft **1.21.11** and install. Fabric Loader **0.18.4** or newer is required.
+      </Step>
+      <Step title="Install Fabric API">
+        Wynntils requires Fabric API. Download `fabric-api-0.140.2+1.21.11.jar` (or newer) from [Modrinth](https://modrinth.com/mod/fabric-api) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api) and place it in your `mods/` folder.
+      </Step>
+      <Step title="Add Wynntils">
+        Copy `wynntils-VERSION-fabric.jar` into your Minecraft `mods/` folder. The default location is:
+
+        ```text
+        Windows:  %AppData%\.minecraft\mods\
+        macOS:    ~/Library/Application Support/minecraft/mods/
+        Linux:    ~/.minecraft/mods/
+        ```
+      </Step>
+      <Step title="Launch Minecraft">
+        Open the Minecraft launcher, select the **Fabric** profile for 1.21.11, and click **Play**. Wynntils will log its version to the console on startup.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="NeoForge">
+    <Steps>
+      <Step title="Install Java 21">
+        Wynntils requires Java 21. The Minecraft launcher can download and manage Java automatically — check your installation profile settings and set the Java executable to Java 21 if it is not already selected.
+      </Step>
+      <Step title="Install NeoForge">
+        Download the NeoForge installer for Minecraft **1.21.11** from [neoforged.net](https://neoforged.net/). NeoForge **21.11.23-beta** or newer is required. Run the installer jar and follow the prompts to create a new Minecraft launcher profile.
+      </Step>
+      <Step title="Add Wynntils">
+        Copy `wynntils-VERSION-neoforge.jar` into your Minecraft `mods/` folder. The default location is:
+
+        ```text
+        Windows:  %AppData%\.minecraft\mods\
+        macOS:    ~/Library/Application Support/minecraft/mods/
+        Linux:    ~/.minecraft/mods/
+        ```
+      </Step>
+      <Step title="Launch Minecraft">
+        Open the Minecraft launcher, select the **NeoForge** profile for 1.21.11, and click **Play**. Wynntils will log its version to the console on startup.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Verify the installation
+
+Once Minecraft loads, connect to Wynncraft (`play.wynncraft.com`). You should see a Wynntils version notice in chat on login. You can also run `/wynntils version` to confirm which version is loaded.
+
+<Tip>
+  If Wynntils does not appear to be running, check that you downloaded the correct jar for your mod loader (the file name ends in `-fabric` or `-neoforge`) and that no conflicting mods are present.
+</Tip>
+
+## Next steps
+
+With Wynntils installed, continue to the [quick start guide](/quickstart) to learn how to configure features and set up your first overlay layout.

@@ -1,0 +1,46 @@
+---
+title: "Models"
+description: "Game-state abstractions that parse and expose Wynncraft data to the rest of Wynntils."
+---
+
+**Models** are read-only (or low-mutation) singletons that turn raw Wynncraft data — packets, chat messages, scoreboard entries — into typed, queryable Java objects. Features and Services consume Models rather than parsing raw data themselves.
+
+All Models live in `common/src/main/java/com/wynntils/models/` and extend `Model` from `com.wynntils.core.components`.
+
+## Key models
+
+| Model package | What it tracks |
+|---------------|----------------|
+| `character` | Active character slot, class, level, XP, and soul points. |
+| `characterstats` | Derived combat stats (health, mana, walk speed, sprint, etc.). |
+| `combat` | Damage events, kill tracking, and DPS calculations. |
+| `gear` | Parsed item data for weapons and armour, including IDs and base stats. |
+| `guild` | Guild membership, rank, and territory ownership. |
+| `inventory` | Player inventory contents and container interactions. |
+| `lootrun` | Active lootrun state: challenges, pulls, time elapsed. |
+| `map` | Waypoints, map markers, and discovered locations. |
+| `territories` | Territory list, guild ownership, and defence stats. |
+| `raid` | Active raid state, room progress, and time tracking. |
+| `profession` | Profession levels, XP, and gathering timers. |
+| `spells` | Currently selected spell, spell cast events. |
+| `statuseffects` | Active buffs and debuffs on the player. |
+| `worlds` | Server/world list and the currently connected world. |
+| `trademarket` | Trade market listings and search results. |
+
+<Note>
+  This is a subset of the 42 model packages in the repository. Explore `common/src/main/java/com/wynntils/models/` to find models for abilities, beacons, emeralds, housing, mounts, NPCs, objectives, players, rewards, and more.
+</Note>
+
+## Using a model in a Feature
+
+Access a model through the `Models` registry — never instantiate models directly:
+
+```java
+import com.wynntils.core.components.Models;
+
+// Inside a Feature or Handler:
+ClassType classType = Models.Character.getClassType();
+String world = Models.WorldState.getCurrentWorldName();
+```
+
+Model singletons are registered and initialised by `WynntilsMod` before any Feature is loaded, so they are always available at the point a Feature's event handlers run.

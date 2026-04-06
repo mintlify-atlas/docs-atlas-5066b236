@@ -1,0 +1,110 @@
+---
+title: "Minimap"
+description: "Real-time minimap overlay showing your position on the Wynncraft world map, cardinal directions, nearby POIs, waypoints, and party members."
+---
+
+The **Minimap** feature renders a live map in the corner of your screen. It shows your position, facing direction, nearby points of interest, waypoints, and other players in your party, friend list, or guild — all without opening the full world map.
+
+The feature is enabled by default for the Default, New Player, and Lite config profiles.
+
+## Enabling the feature
+
+<Steps>
+  <Step title="Open the Wynntils menu">
+    Run `/wynntils menu` in chat or click the **Wynntils** button on the pause screen.
+  </Step>
+  <Step title="Navigate to Map features">
+    Features are grouped by category. Select the **Map** category.
+  </Step>
+  <Step title="Enable Minimap">
+    Find **MinimapFeature** and toggle it on. The minimap overlay appears immediately in the top-left corner of your screen.
+  </Step>
+</Steps>
+
+## What the minimap shows
+
+The minimap renders a clipped view of the Wynncraft world map texture centered on your current position. On top of the map it draws:
+
+- **Your position cursor** — an arrow (or alternative pointer style) at the center of the minimap, indicating your exact position and facing direction.
+- **Cardinal directions** — N, E, S, W labels rendered at the edges of the minimap.
+- **Points of interest (POIs)** — service POIs, combat POIs, custom POIs, and marker POIs are all rendered at their map positions.
+- **Waypoints** — active waypoints appear on the minimap. When a waypoint is outside the visible area, a directional arrow indicator points toward it along the minimap border and a distance label (in meters) is shown.
+- **Remote players** — party members, friends, and guild members who are sharing their location via Wynntils are shown as small player-head icons.
+- **Territory name** — a companion **Territory** overlay (part of the same feature) displays the current Wynncraft territory name below the minimap.
+- **Coordinates** — a companion **Coordinate** overlay shows your X, Z coordinates and facing direction in a styled bar near the top-right corner of your screen.
+
+<Note>
+  The minimap only renders when you are in a mapped area of Wynncraft. In unmapped areas (such as certain dungeons or private spaces), the minimap hides automatically based on the `hideWhenUnmapped` setting.
+</Note>
+
+## Configuration options
+
+Open the **MinimapFeature** settings panel in the Wynntils menu to adjust the following options on the `MinimapOverlay`:
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `zoomLevel` | Default zoom | Controls how much of the world map is visible. Higher values zoom out; lower values zoom in. |
+| `followPlayerRotation` | `true` | Rotates the map to match your facing direction. When `false`, north is always up. |
+| `maskType` | `RECTANGULAR` | Shape of the minimap viewport. Currently `RECTANGULAR` is supported. |
+| `borderType` | `WYNN` | Decorative border texture. Options: `WYNN`, `GILDED`, `PAPER`. |
+| `pointerType` | `ARROW` | Style of the player cursor drawn at the center of the minimap. |
+| `pointerColor` | White | Color tint applied to the player cursor. |
+| `pointerScale` | `0.8` | Scale multiplier for the player cursor. |
+| `poiScale` | `0.6` | Scale multiplier for POI icons drawn on the minimap. |
+| `showCompass` | `ALL` | Cardinal direction labels shown on the minimap border. Options: `ALL`, `NORTH`, `NONE`. |
+| `hideWhenUnmapped` | `MINIMAP` | Hides the minimap (and optionally coordinates) when outside a mapped area. Options: `MINIMAP`, `MINIMAP_AND_COORDS`, `NEITHER`. |
+| `renderRemotePartyPlayers` | `true` | Show party members on the minimap. |
+| `renderRemoteFriendPlayers` | `true` | Show friends on the minimap. |
+| `renderRemoteGuildPlayers` | `true` | Show guild members on the minimap. |
+| `remotePlayersHeadScale` | `0.4` | Scale multiplier for remote player head icons. |
+
+### Coordinate overlay options
+
+The `CoordinateOverlay` (part of the same feature) has these settings:
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `compassStyle` | `STATIC` | Style of the compass icon in the coordinate bar. Options: `STATIC`, `ANIMATED`, `NONE`. |
+| `compassEnd` | `TAIL` | Position of the compass icon — `HEAD` (left) or `TAIL` (right). |
+| `replaceDirection` | `false` | When `true`, shows the Y coordinate instead of the cardinal direction between X and Z. |
+| `fontScale` | `1.0` | Scale multiplier for the coordinate text. |
+| `shouldDisplayOriginal` | `false` | When `true`, also shows the original Wynncraft action-bar coordinate text. |
+
+### Territory overlay options
+
+The `TerritoryOverlay` displays the current territory name below the minimap:
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `showOwner` | `HIDE` | Controls owner display. `HIDE` shows territory name only; `NAME` adds the owning guild name on a second line; `TAG` appends the guild tag in brackets. |
+
+## Adjusting zoom with key binds
+
+Two key binds control zoom level in-game without opening the menu:
+
+- **Minimap zoom in** — increases the zoom level by 2 steps.
+- **Minimap zoom out** — decreases the zoom level by 2 steps.
+
+Assign these binds in the Wynntils key bind settings or via Minecraft's standard **Controls** screen. Zoom is clamped to the valid range defined by `MapRenderer.ZOOM_LEVELS`.
+
+## Opening the full world map
+
+Press the key bound to **Open World Map** (default: `M`) to switch from the minimap view to the full-screen interactive world map. From there you can place waypoints, browse territories, and search for POIs. See [Interactive Map](/features/map) for details.
+
+## Tips
+
+<Tip>
+  Enable `followPlayerRotation` to keep your movement direction always pointing up on the minimap. This makes it easier to navigate without mentally rotating the map.
+</Tip>
+
+<Tip>
+  Use the zoom key binds while exploring to switch between a close-up local view and a wider area view without opening any menu.
+</Tip>
+
+<Tip>
+  Set `showCompass` to `NORTH` instead of `ALL` for a cleaner look while still knowing which edge of the minimap faces north.
+</Tip>
+
+<Tip>
+  If the minimap disappears in certain areas, check the `hideWhenUnmapped` setting. Setting it to `NEITHER` forces the minimap to always render, even outside mapped regions.
+</Tip>

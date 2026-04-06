@@ -1,0 +1,52 @@
+---
+title: "Lootrun"
+description: "Track and optimize your Wynncraft lootrun routes with Wynntils lootrun features, overlays, and path management."
+---
+
+A **Lootrun** is a timed challenge route through Wynncraft in which players follow a set path collecting loot from chests and defeating mobs. Wynntils provides full lootrun tracking, custom beacon styles, and path save/load tools.
+
+## Core Lootrun Tracking
+
+**LootrunFeature** is always active when you are on Wynncraft — it continuously monitors lootrun state and feeds data to the overlays and models. You do not need to manually enable it.
+
+The lootrun system tracks:
+- Current lootrun status (active, paused, finished)
+- Chest locations and collection progress
+- Time elapsed and time remaining
+- Beacon positions for the next targets
+
+## Custom Lootrun Beacons
+
+**CustomLootrunBeaconsFeature** replaces the default Wynncraft beacon visuals with configurable custom beacons. You can change beacon colors and styles to make targets easier to spot at a glance.
+
+Enable it from the Wynntils Features menu and configure the beacon color per beacon type in the feature settings.
+
+## Lootrun Overlays
+
+Wynntils renders lootrun information as HUD overlays. Open the **Overlay Editor** from the Wynntils menu to position them:
+
+- **Lootrun Progress Overlay** — shows chest count, time, and run status
+- **Task Tracker Overlay** — shows the current lootrun task or objective
+
+## Managing Lootrun Paths
+
+Use the `/lootrun` command to save, load, and manage routes:
+
+<Steps>
+  <Step title="Record a path">
+    Start walking your lootrun route. Use `/lootrun record start` to begin recording your path as you move.
+  </Step>
+  <Step title="Save the path">
+    When you finish the route, run `/lootrun record stop` and provide a name. The path is saved locally.
+  </Step>
+  <Step title="Load a saved path">
+    Run `/lootrun load <name>` to overlay a previously saved route as a visible path guide in the world.
+  </Step>
+  <Step title="List saved paths">
+    Run `/lootrun list` to see all your saved lootrun paths.
+  </Step>
+</Steps>
+
+<Tip>
+  Use the Lootrun Progress overlay to monitor your chest collection rate and estimate completion time during a run.
+</Tip>

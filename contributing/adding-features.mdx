@@ -1,0 +1,80 @@
+---
+title: "Adding Features"
+description: "A conceptual guide to writing a new Wynntils Feature from scratch."
+---
+
+A **Feature** is the primary unit of user-visible functionality in Wynntils — HUD overlays, toggleable behaviours, utility commands, and so on. Features are self-contained, configurable, and event-driven.
+
+## Feature structure
+
+Create a class that extends `Feature` and place it in the appropriate category package under `common/src/main/java/com/wynntils/features/`:
+
+```java
+package com.wynntils.features.combat;
+
+import com.wynntils.core.components.Models;
+import com.wynntils.core.consumers.features.Feature;
+import com.wynntils.core.persisted.Persisted;
+import com.wynntils.core.persisted.config.Config;
+import com.wynntils.mc.event.TickEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+
+public class MyNewFeature extends Feature {
+
+    @Persisted
+    public final Config<Boolean> showOverlay = new Config<>(true);
+
+    @SubscribeEvent
+    public void onTick(TickEvent event) {
+        if (!showOverlay.get()) return;
+        // feature logic here
+    }
+}
+```
+
+## Key concepts
+
+### `@Persisted` config fields
+
+Wrap each user-configurable value in a `Config<T>`. The config system automatically persists values to disk and surfaces them in the in-game settings screen. Use `config.get()` to read the current value.
+
+### `@SubscribeEvent` handlers
+
+Methods annotated with `@SubscribeEvent` are registered on the NeoForge EventBus when the feature is enabled and unregistered when it is disabled. Prefer Wynntils-level events (fired by Handlers and Models) over raw Minecraft events where possible.
+
+### Accessing game state
+
+Read game state through the `Models` registry rather than parsing raw data yourself:
+
+```java
+ClassType classType = Models.Character.getClassType();
+```
+
+See [Models](/contributing/models) for available data sources.
+
+## Feature categories
+
+Features are organised into sub-packages by domain, for example:
+
+- `features/combat/` — damage, spells, health
+- `features/map/` — waypoints, minimap behaviour
+- `features/inventory/` — item tooltips, bag management
+- `features/ui/` — chat, scoreboard, boss bar tweaks
+
+Place your Feature class in the most relevant package.
+
+## Registering a feature
+
+Add an instance of your Feature to the feature list in the appropriate registration file. Follow the pattern used by neighbouring features in the same package.
+
+## Opening a pull request
+
+Before submitting:
+
+1. Run `./gradlew spotlessApply` to fix formatting.
+2. Verify your PR title follows [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) — e.g. `feat(combat): add damage-per-second overlay`.
+3. Keep the diff focused: only include changes required for your feature.
+
+<Tip>
+  If you're unsure whether a feature fits the project, ask in the [Wynntils Discord](https://discord.gg/wynntils) or open a draft PR early. The team is happy to give direction before you invest significant time.
+</Tip>

@@ -1,0 +1,54 @@
+---
+title: "Territories"
+description: "Track guild-owned territories on the map, monitor attack timers, and receive defense alerts with Wynntils territory features."
+---
+
+Territories are regions of the Wynncraft world that guilds capture and defend against one another. Wynntils surfaces territory ownership, active attack timers, and incoming defense alerts directly in-game.
+
+<Note>
+  Territory wars are guild-level content. You must be a member of a guild with sufficient permissions to initiate or defend territory attacks. Solo players can view territory ownership on the map but cannot participate in wars.
+</Note>
+
+## What territories are
+
+Each territory on the map is controlled by a guild. Guilds earn resources from the territories they hold and can attack adjacent territories owned by rival guilds. Defending a territory requires guild members to be present when an attack window opens.
+
+## Viewing territories on the map
+
+<Steps>
+  <Step title="Open the world map">
+    Press `M` (default) to open the [World Map](/features/map).
+  </Step>
+  <Step title="Switch to the guild layer">
+    Enable `GuildMapFeature` in the Wynntils menu (**Map** category). This overlays territory boundaries on the map, color-coded by the owning guild.
+  </Step>
+  <Step title="Inspect a territory">
+    Hover over a territory region on the map to see the territory name and the guild that currently controls it.
+  </Step>
+</Steps>
+
+## Territory attack timers
+
+When a territory is under attack, `TerritoryAttackTimerOverlay` displays a countdown on your screen showing how long until the attack window closes. Multiple simultaneous attacks are listed in a stacked overlay so guild officers can prioritize defense.
+
+<AccordionGroup>
+  <Accordion title="Enabling the attack timer overlay">
+    Open the Wynntils menu, navigate to **Overlays**, and enable `TerritoryAttackTimerOverlay`. Position and scale the overlay using the overlay editor (`/wynntils overlays`).
+  </Accordion>
+  <Accordion title="TerritoryDefenseMessageFeature">
+    `TerritoryDefenseMessageFeature` sends a formatted chat message when one of your guild's territories comes under attack. This lets guild members who are not watching the map overlay respond quickly to defense alerts.
+  </Accordion>
+</AccordionGroup>
+
+## Listing territories via command
+
+Use the `/compass territory <name>` command to set your compass to navigate toward a specific territory by name. Territory names are auto-completed as you type.
+
+<CardGroup cols={2}>
+  <Card title="World Map" href="/features/map">
+    Open the full map to browse all territories visually.
+  </Card>
+  <Card title="Waypoints & Compass" href="/features/waypoints">
+    Set a compass waypoint to navigate to any territory on foot.
+  </Card>
+</CardGroup>

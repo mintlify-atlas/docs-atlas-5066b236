@@ -1,0 +1,154 @@
+---
+title: "Features"
+description: "Self-contained gameplay enhancements that can be individually enabled, disabled, and configured."
+keywords: ["features", "config", "enable", "disable", "categories"]
+---
+
+A **Feature** is a self-contained gameplay enhancement that Wynntils provides. Each feature operates independently — no feature depends on another — so you can enable or disable any of them without affecting the rest of the mod.
+
+Features are the primary extension point users interact with. Everything from displaying spell-cast overlays to suppressing chat message wrapping is implemented as a feature.
+
+## Enabling and disabling features
+
+<Steps>
+  <Step title="Open the Wynntils menu">
+    Press the Wynntils keybind (default: `I`) or run `/wynntils` in chat to open the feature browser.
+  </Step>
+  <Step title="Browse by category">
+    Use the category tabs on the left to filter features. Select a feature from the list to see its description and configuration options.
+  </Step>
+  <Step title="Toggle the feature">
+    Click the toggle next to the feature name to enable or disable it. Changes take effect immediately.
+  </Step>
+</Steps>
+
+You can also use the chat command:
+
+```text
+/feature enable <FeatureName>
+/feature disable <FeatureName>
+```
+
+<Tip>
+  Run `/feature list` to see every registered feature and its current state.
+</Tip>
+
+## Configuration options
+
+Most features expose one or more configuration options. These are visible in the feature's detail panel inside the Wynntils menu and can also be changed with:
+
+```text
+/config set <FeatureName> <optionName> <value>
+/config get <FeatureName> <optionName>
+```
+
+Configuration is persisted to disk automatically. Options can include booleans, integers, colours, key bindings, and more depending on the feature.
+
+## Config profiles
+
+When Wynntils is installed for the first time, features are initialised according to the selected **config profile**. The available profiles are:
+
+| Profile | Description |
+|---------|-------------|
+| `DEFAULT` | A balanced set of features enabled for most players. |
+| `NEW_PLAYER` | A lighter selection suited for players new to Wynncraft. |
+| `LITE` | A reduced set focused on essential enhancements. |
+| `MINIMAL` | Only the most critical features are on. |
+| `BLANK_SLATE` | Every feature starts disabled. |
+
+After the initial setup you can freely toggle any feature regardless of the profile that was chosen.
+
+## Feature categories
+
+Features are grouped into categories. The category is visible in the feature browser and is also how `/config` groups its output.
+
+<AccordionGroup>
+  <Accordion title="Chat">
+    Enhancements to the Wynncraft chat experience. Includes features like timestamping messages, tab-based chat filtering, highlighting mentions of your name, relaying bomb bell events, and suppressing the server's line-wrap padding.
+
+    Example features: `ChatTimestamp`, `ChatMention`, `ChatTabs`, `BombBellRelay`, `RemoveWynncraftChatWrap`
+  </Accordion>
+
+  <Accordion title="Combat">
+    Tools to improve combat flow and awareness. Includes quick-cast spell keybinds that automatically send the correct click sequence, auto-attack functionality, a low-health vignette, range visualiser, and shaman totem tracking.
+
+    Example features: `QuickCast`, `AutoAttack`, `LowHealthVignette`, `ShamanTotemTracking`, `SpellCastVignette`
+  </Accordion>
+
+  <Accordion title="Commands">
+    Extends and customises the Wynncraft command interface. Includes custom command keybinds, command aliases, tab-completion expansion, and filtering of admin-only commands from suggestions.
+
+    Example features: `CommandAliases`, `CustomCommandKeybinds`, `AddCommandExpansion`, `FilterAdminCommands`
+  </Accordion>
+
+  <Accordion title="Embellishments">
+    Cosmetic and audio modifications. Includes custom Wynntils cosmetics, the war horn sound, Wybel sounds, and removal of the enchantment glint on items.
+
+    Example features: `WynntilsCosmetics`, `WarHorn`, `WybelSound`, `RemoveShinyGlint`
+  </Accordion>
+
+  <Accordion title="Inventory">
+    Quality-of-life improvements to inventory management. Includes container searching, item highlighting and locking, emerald pouch hotkeys, ingredient pouch hotkeys, an item screenshot tool, and extended item counts.
+
+    Example features: `ContainerSearch`, `ItemHighlight`, `ItemLock`, `EmeraldPouchHotkey`, `IngredientPouchHotkey`, `ItemScreenshot`
+  </Accordion>
+
+  <Accordion title="Map">
+    Features that affect the world map and minimap. Includes the full Wynntils world map, minimap, guild map, beacon beams above waypoints, and on-screen distance labels for waypoints.
+
+    Example features: `MainMap`, `Minimap`, `GuildMap`, `BeaconBeam`, `WorldWaypointDistance`
+  </Accordion>
+
+  <Accordion title="Overlays">
+    Features that register and manage HUD overlays rendered on screen. Each overlay feature owns one or more overlays. See [Overlays](/concepts/overlays) for details.
+
+    Example features: `InfoBoxFeature`, `GameBarsOverlay`, `StatusEffectsOverlay`, `ScoreboardOverlay`, `MinimapFeature`
+  </Accordion>
+
+  <Accordion title="Players">
+    Modifications to how other players appear and how you interact with them. Includes the Hades player-ESP, custom nametag rendering, party management screen, ghost transparency, and armour hiding.
+
+    Example features: `Hades`, `CustomNametagRenderer`, `PartyManagementScreen`, `PlayerGhostTransparency`
+  </Accordion>
+
+  <Accordion title="Redirects">
+    Intercepts and reformats messages that Wynncraft sends to the chat. Redirected messages are displayed in a cleaner format or suppressed entirely to reduce noise.
+
+    Example features: `ChatRedirect`, `InventoryRedirect`, `TerritoryMessageRedirect`, `AbilityRefreshRedirect`
+  </Accordion>
+
+  <Accordion title="Tooltips">
+    Augments item tooltips with additional information. Includes detailed stat breakdowns, item comparison on hover, identification guess ranges, and tooltip fitting to screen.
+
+    Example features: `ItemStatInfo`, `ItemCompare`, `ItemGuess`, `TooltipFitting`
+  </Accordion>
+
+  <Accordion title="Trade market">
+    Utilities for the Wynncraft trade market. Includes quick search, bulk selling, price matching, and automatic price conversion between emerald denominations.
+
+    Example features: `TradeMarketQuickSearch`, `TradeMarketBulkSell`, `TradeMarketPriceMatch`, `TradeMarketPriceConversion`
+  </Accordion>
+
+  <Accordion title="UI">
+    Replacements and improvements for Wynncraft's own screens. Includes custom loading screens, the Wynntils content book, custom territory management and seaskipper screens, and container scroll support.
+
+    Example features: `WynntilsContentBook`, `CustomLoadingScreen`, `CustomTerritoryManagementScreen`, `ContainerScroll`
+  </Accordion>
+
+  <Accordion title="Utilities">
+    Miscellaneous player utilities that do not fit another category. Includes auto-skip cutscenes, Gammabright, skill point loadouts, message translation, XP gain messages, and streamer mode enhancements.
+
+    Example features: `AutoSkipCutscenes`, `Gammabright`, `SkillPointLoadouts`, `Translation`, `XpGainMessage`
+  </Accordion>
+
+  <Accordion title="Wynntils">
+    Internal features that manage the mod itself. These cover update notifications, the changelog screen, telemetry, weekly config backups, packet bug fixes, and crowd-sourced data collection.
+
+    Example features: `Updates`, `Changelog`, `Telemetry`, `WeeklyConfigBackup`, `FixPacketBugs`
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+  A small number of features (such as `LootrunFeature`) are marked *always on* and cannot be disabled.
+  Debug features are hidden from the standard UI and are intended for development use only.
+</Note>
